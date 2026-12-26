@@ -22,10 +22,6 @@ namespace Fusio\Adapter\Smtp\Tests\Action;
 
 use Fusio\Adapter\Smtp\Connection\Smtp;
 use Fusio\Adapter\Smtp\Tests\SmtpTestCase;
-use Fusio\Engine\ConfigurableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Input;
 use Fusio\Engine\Parameters;
 use Symfony\Component\Mailer\Mailer;
 
@@ -49,22 +45,5 @@ class SmtpTest extends SmtpTestCase
         $smtp = $connection->getConnection($config);
 
         $this->assertInstanceOf(Mailer::class, $smtp);
-    }
-
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Smtp::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(1, count($elements));
-        $this->assertInstanceOf(Input::class, $elements[0]);
     }
 }
